@@ -1,0 +1,1884 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#050504">
+
+<title>Einladung</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Marcellus&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --gold: #e8c66f;
+    --gold-light: #fff0bd;
+    --gold-mid: #c69b45;
+    --black: #050504;
+
+    --font-title: "Marcellus", serif;
+    --font-name: "Cinzel", serif;
+    --font-text: "Montserrat", Arial, sans-serif;
+    --font-game: "Cinzel", serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(120, 83, 25, 0.22) 0%,
+            rgba(55, 37, 12, 0.12) 35%,
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse at center,
+            #171109 0%,
+            var(--black) 75%
+        );
+
+    color: var(--gold-light);
+}
+
+.invitation {
+    position: relative;
+    width: 100%;
+    min-height: auto;
+
+    padding: 14px 22px 65px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    text-align: center;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   GOLDENER RAHMEN
+========================================= */
+
+.frame {
+    position: absolute;
+
+    top: 14px;
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+
+    z-index: 0;
+    pointer-events: none;
+
+    border: 1px solid rgba(232, 198, 111, 0.85);
+
+    box-shadow:
+        0 0 8px rgba(255, 215, 120, 0.8),
+        0 0 20px rgba(232, 198, 111, 0.55),
+        0 0 45px rgba(198, 155, 69, 0.35),
+        inset 0 0 12px rgba(255, 215, 120, 0.18),
+        inset 0 0 35px rgba(198, 155, 69, 0.12);
+}
+
+.frame::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+
+    border: 1px solid rgba(255, 240, 189, 0.55);
+
+    box-shadow:
+        0 0 8px rgba(255, 230, 160, 0.4),
+        inset 0 0 8px rgba(255, 230, 160, 0.12);
+}
+
+.frame::after {
+    content: "";
+    position: absolute;
+    inset: 13px;
+
+    border: 1px solid rgba(198, 155, 69, 0.45);
+}
+
+
+/* =========================================
+   RAHMENECKEN
+========================================= */
+
+.corner {
+    position: absolute;
+    width: 42px;
+    height: 42px;
+
+    border-color: var(--gold-light);
+    border-style: solid;
+
+    filter: drop-shadow(0 0 5px var(--gold));
+}
+
+.corner::after {
+    content: "✧";
+    position: absolute;
+
+    color: var(--gold-light);
+    font-size: 19px;
+
+    text-shadow:
+        0 0 5px #fff,
+        0 0 12px var(--gold),
+        0 0 22px var(--gold);
+}
+
+.corner.tl {
+    top: 0;
+    left: 0;
+    border-width: 2px 0 0 2px;
+}
+
+.corner.tl::after {
+    top: -12px;
+    left: -9px;
+}
+
+.corner.tr {
+    top: 0;
+    right: 0;
+    border-width: 2px 2px 0 0;
+}
+
+.corner.tr::after {
+    top: -12px;
+    right: -9px;
+}
+
+.corner.bl {
+    bottom: 0;
+    left: 0;
+    border-width: 0 0 2px 2px;
+}
+
+.corner.bl::after {
+    bottom: -12px;
+    left: -9px;
+}
+
+.corner.br {
+    bottom: 0;
+    right: 0;
+    border-width: 0 2px 2px 0;
+}
+
+.corner.br::after {
+    bottom: -12px;
+    right: -9px;
+}
+
+
+/* =========================================
+   ERGEBNISBEREICH
+========================================= */
+
+.result {
+    position: relative;
+    z-index: 2;
+
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+
+    width: 100%;
+    margin: 0;
+    padding: 8px 15px 0;
+
+    opacity: 0;
+    transform: translateY(12px);
+
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.result.visible {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.result-title {
+    margin: 0;
+
+    font-family: var(--font-title);
+    font-size: clamp(26px, 6vw, 38px);
+    font-weight: 400;
+    letter-spacing: 2px;
+    line-height: 1.5;
+
+    color: var(--gold-light);
+    text-align: center;
+}
+
+.result-name {
+    display: none;
+
+    margin: 0;
+
+    font-family: var(--font-game);
+    font-size: clamp(39px, 9vw, 62px);
+    font-weight: 700;
+    letter-spacing: 7px;
+    line-height: 1.4;
+
+    color: var(--gold-light);
+}
+
+.result-welcome,
+.result-game {
+    display: none;
+}
+
+.result-message {
+    margin: 0;
+
+    font-family: var(--font-title);
+    font-size: clamp(21px, 5vw, 30px);
+    font-weight: 400;
+    letter-spacing: 2px;
+    line-height: 1.5;
+
+    color: #ff7777;
+    text-align: center;
+
+    text-shadow:
+        0 0 5px #ff3333,
+        0 0 12px rgba(255, 40, 40, 0.9),
+        0 0 25px rgba(220, 20, 20, 0.75),
+        0 0 45px rgba(180, 0, 0, 0.5);
+}
+
+.result-time {
+    display: none;
+
+    margin: 5px 0 0;
+
+    font-family: var(--font-text);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+
+    color: var(--gold-light);
+}
+
+
+/* =========================================
+   LOSUNGSWORT-EINGABE
+========================================= */
+
+.password-area {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 360px;
+
+    margin: 12px 0 8px;
+    gap: 24px;
+}
+
+.password-area.visible {
+    display: flex;
+}
+
+.password-image {
+    display: block;
+    width: min(220px, 70%);
+    height: auto;
+    margin: 0 auto;
+}
+
+.password-input-wrapper {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    width: 100%;
+    max-width: 320px;
+
+    gap: clamp(5px, 2vw, 10px);
+
+    cursor: text;
+}
+
+.password-letter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: clamp(27px, 8vw, 36px);
+    height: 43px;
+
+    border-bottom: 2px solid var(--gold-mid);
+
+    font-family: var(--font-name);
+    font-size: clamp(19px, 5vw, 25px);
+    font-weight: 600;
+
+    color: var(--gold-light);
+
+    text-shadow:
+        0 0 5px var(--gold),
+        0 0 12px rgba(232, 198, 111, 0.5);
+
+    transition: border-color 0.2s ease;
+}
+
+.password-letter:nth-child(4) {
+    margin-left: clamp(8px, 3vw, 16px);
+}
+
+.password-input-wrapper:focus-within .password-letter {
+    border-bottom-color: var(--gold-light);
+    box-shadow: 0 4px 8px -6px var(--gold-light);
+}
+
+.password-input {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+    cursor: text;
+
+    border: 0;
+    outline: none;
+
+    font-size: 16px;
+    color: transparent;
+    caret-color: transparent;
+
+    background: transparent;
+
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.password-feedback {
+    min-height: 20px;
+    margin: 0;
+
+    font-family: var(--font-text);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+
+    color: var(--gold-light);
+    text-align: center;
+}
+
+.password-feedback.correct {
+    color: #a9d68b;
+    text-shadow: 0 0 8px rgba(169, 214, 139, 0.5);
+}
+
+.password-feedback.incorrect {
+    color: #ff7777;
+}
+
+/* VERBLEIBENDE VERSUCHE */
+
+.attempts-remaining {
+    display: none;
+
+    margin: -12px 0 0;
+
+    font-family: var(--font-text);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+
+    color: var(--gold-light);
+    text-align: center;
+}
+
+.attempts-remaining.visible {
+    display: block;
+}
+
+
+/* =========================================
+   EINLADUNGSTEXTE
+========================================= */
+
+.invitation-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.top-mark {
+    margin-bottom: 35px;
+
+    color: var(--gold-light);
+    font-size: 25px;
+    letter-spacing: 12px;
+
+    text-shadow:
+        0 0 5px #fff,
+        0 0 12px var(--gold),
+        0 0 25px var(--gold),
+        0 0 45px var(--gold-mid);
+}
+
+h1 {
+    margin: 0 0 30px;
+
+    font-family: var(--font-title);
+    font-size: clamp(25px, 5vw, 39px);
+    font-weight: 400;
+    letter-spacing: 2px;
+
+    color: var(--gold-light);
+}
+
+.name {
+    margin: 0 0 42px;
+    padding: 0 15px;
+
+    font-family: var(--font-game);
+    font-size: clamp(39px, 9vw, 62px);
+    font-weight: 700;
+    letter-spacing: 7px;
+    line-height: 1.4;
+
+    color: var(--gold-light);
+
+    text-shadow:
+        0 0 5px #fff,
+        0 0 12px var(--gold-light),
+        0 0 25px var(--gold),
+        0 0 45px var(--gold),
+        0 0 75px var(--gold-mid);
+}
+
+.question,
+.join-word {
+    font-family: var(--font-text);
+    font-size: clamp(14px, 3vw, 17px);
+    font-weight: 400;
+    letter-spacing: 2px;
+    line-height: 1.8;
+
+    color: var(--gold-light);
+}
+
+.question {
+    margin: 0;
+}
+
+.join-word {
+    margin: 0 0 38px;
+}
+
+
+/* =========================================
+   ERLEBNIS
+========================================= */
+
+.game-title {
+    margin: 20px 0;
+
+    font-family: var(--font-text);
+    font-size: clamp(39px, 9vw, 62px);
+    font-weight: 400;
+    letter-spacing: 2px;
+
+    color: var(--gold-light);
+    text-shadow: none;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.button-area {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+
+    margin-top: 0;
+
+    transition: opacity 0.4s ease;
+}
+
+.action-button {
+    width: 220px;
+    padding: 15px 25px;
+
+    font-family: var(--font-text);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    border-radius: 2px;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    -webkit-appearance: none;
+    appearance: none;
+    touch-action: manipulation;
+}
+
+.accept-button {
+    color: #171006;
+
+    background: linear-gradient(
+        135deg,
+        #fff2c4 0%,
+        #e8c66f 35%,
+        #c69b45 65%,
+        #fff0bd 100%
+    );
+
+    border: 1px solid #fff0bd;
+
+    box-shadow:
+        0 0 8px rgba(255, 240, 189, 0.9),
+        0 0 18px rgba(232, 198, 111, 0.8),
+        0 0 35px rgba(198, 155, 69, 0.55);
+}
+
+.accept-button:hover {
+    transform: scale(1.05);
+
+    box-shadow:
+        0 0 12px #fff,
+        0 0 25px var(--gold-light),
+        0 0 50px var(--gold),
+        0 0 75px var(--gold-mid);
+}
+
+.reject-button {
+    color: var(--gold-light);
+    background: rgba(15, 13, 9, 0.85);
+
+    border: 1px solid rgba(198, 155, 69, 0.65);
+}
+
+.reject-button:hover {
+    background: rgba(198, 155, 69, 0.15);
+    border-color: var(--gold-light);
+}
+
+
+/* =========================================
+   ZURÜCKSETZEN-BUTTON
+========================================= */
+
+.reset-button {
+    display: none;
+    position: relative;
+    z-index: 3;
+
+    margin-top: 20px;
+}
+
+.reset-button.visible {
+    display: block;
+}
+
+
+/* =========================================
+   SCHWARZER EXPLOSIONSBILDSCHIRM
+========================================= */
+
+.explosion-screen {
+    position: fixed;
+    inset: 0;
+
+    z-index: 9;
+
+    background: #000;
+}
+
+
+/* =========================================
+   STERNENEXPLOSION
+========================================= */
+
+.star-explosion {
+    position: fixed;
+    left: 50%;
+    top: 43%;
+
+    width: 1px;
+    height: 1px;
+
+    z-index: 10;
+    pointer-events: none;
+}
+
+.star-particle {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    color: var(--gold-light);
+
+    font-size: var(--star-size, 16px);
+
+    text-shadow:
+        0 0 5px #fff,
+        0 0 12px var(--gold-light),
+        0 0 25px var(--gold);
+
+    animation: starBurst var(--star-duration, 1s) ease-out forwards;
+}
+
+@keyframes starBurst {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+    }
+
+    30% {
+        opacity: 1;
+        transform:
+            translate(
+                calc(-50% + var(--star-x-mid)),
+                calc(-50% + var(--star-y-mid))
+            )
+            scale(1.5)
+            rotate(90deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                calc(-50% + var(--star-x)),
+                calc(-50% + var(--star-y))
+            )
+            scale(0)
+            rotate(220deg);
+    }
+}
+
+
+/* =========================================
+   EINLADUNG AUSBLENDEN
+========================================= */
+
+.invitation-content.disappearing {
+    display: none;
+}
+
+.button-area.disappearing {
+    display: none;
+}
+
+
+/* =========================================
+   MOBILES DESIGN
+========================================= */
+
+@media (max-width: 480px) {
+
+    .frame {
+        top: 9px;
+        bottom: 9px;
+        left: 9px;
+        right: 9px;
+    }
+
+    .corner {
+        width: 32px;
+        height: 32px;
+    }
+
+    .top-mark {
+        margin-bottom: 28px;
+    }
+
+    .name,
+    .game-title,
+    .result-name,
+    .result-game {
+        letter-spacing: 4px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<main class="invitation">
+
+    <!-- RAHMEN -->
+
+    <div class="frame" aria-hidden="true">
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+    </div>
+
+
+    <!-- ERGEBNIS -->
+
+    <section class="result" id="result">
+
+        <h2 class="result-title" id="resultTitle"></h2>
+
+        <div class="result-name" id="resultName"></div>
+
+        <p class="result-welcome" id="resultWelcome">
+            Willkommen bei
+        </p>
+
+        <div class="result-game" id="resultGame">
+            THE GAME
+        </div>
+
+        <!-- LOSUNGSWORT-EINGABE -->
+
+        <div class="password-area" id="passwordArea">
+
+            <img
+                src="geheimnis.png"
+                alt="Geheimnis"
+                class="password-image"
+            >
+
+            <div class="password-input-wrapper" id="passwordWrapper">
+
+                <span class="password-letter"></span>
+                <span class="password-letter"></span>
+                <span class="password-letter"></span>
+                <span class="password-letter"></span>
+                <span class="password-letter"></span>
+                <span class="password-letter"></span>
+                <span class="password-letter"></span>
+
+                <input
+                    class="password-input"
+                    id="passwordInput"
+                    type="text"
+                    maxlength="7"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                    autocorrect="off"
+                    spellcheck="false"
+                    inputmode="text"
+                    enterkeyhint="done"
+                    aria-label="Losungswort eingeben"
+                >
+
+            </div>
+
+            <p class="attempts-remaining" id="attemptsRemaining"></p>
+
+            <p class="password-feedback" id="passwordFeedback"></p>
+
+        </div>
+
+        <p class="result-message" id="resultMessage"></p>
+
+        <p class="result-time" id="resultTime"></p>
+
+    </section>
+
+
+    <!-- EINLADUNG -->
+
+    <section class="invitation-content" id="invitationContent">
+
+        <h1>Du bist der Auserwählte</h1>
+
+        <div class="name" id="inviteName"></div>
+
+        <p class="question">
+            Alles beginnt mit einer
+        </p>
+
+        <p class="question" style="font-weight: 700;">
+            ENTSCHEIDUNG!
+        </p>
+
+        <p class="question" style="margin-top: 20px;">
+            Wähle mit Bedacht,<br>
+            denn es gibt kein zurück!
+        </p>
+
+        <p class="question" style="font-weight: 700; margin-top: 30px;">
+            Bist du bereit,<br>
+            dich auf das Unbekannte<br>
+            einzulassen?<br>
+        </p>
+
+        <p><br></p>
+
+    </section>
+
+
+    <!-- BUTTONS -->
+
+    <div class="button-area" id="buttonArea">
+
+        <button
+            class="action-button accept-button"
+            id="acceptButton"
+            type="button"
+        >
+            Akzeptieren
+        </button>
+
+        <button
+            class="action-button reject-button"
+            id="rejectButton"
+            type="button"
+        >
+            Ablehnen
+        </button>
+
+    </div>
+
+
+    <!-- ZURÜCKSETZEN -->
+
+    <button
+        class="action-button reject-button reset-button"
+        id="resetButton"
+        type="button"
+    >
+        Zurücksetzen
+    </button>
+
+</main>
+
+
+<script>
+
+/*
+=============================================
+1. NAMEN ÜBER URL LADEN
+=============================================
+*/
+
+const names = [
+    "Martin",
+    "Claus",
+    "Fritz",
+    "Willy",
+    "Peter",
+    "Florian"
+];
+
+const urlParams = new URLSearchParams(window.location.search);
+
+const participantNumber = Number(urlParams.get("name"));
+
+const validParticipant =
+    Number.isInteger(participantNumber) &&
+    participantNumber >= 1 &&
+    participantNumber <= names.length;
+
+const selectedName = validParticipant
+    ? names[participantNumber - 1]
+    : "Unbekannter Teilnehmer";
+
+document.getElementById("inviteName").textContent = selectedName;
+document.getElementById("resultName").textContent = selectedName;
+
+
+/*
+=============================================
+2. EINSTELLUNGEN
+=============================================
+*/
+
+const SETTINGS = {
+
+    storageKey: validParticipant
+        ? "theGameDecision_" + participantNumber
+        : "theGameDecision_invalid",
+
+    logKey: validParticipant
+        ? "theGameLog_" + participantNumber
+        : "theGameLog_invalid",
+
+    explosionDuration: 1200,
+
+    starCount: 45,
+
+    password: "THEGAME",
+
+    maxAttempts: 3
+
+};
+
+
+/*
+=============================================
+3. HTML-ELEMENTE
+=============================================
+*/
+
+const elements = {
+
+    invitation: document.getElementById("invitationContent"),
+
+    buttons: document.getElementById("buttonArea"),
+
+    acceptButton: document.getElementById("acceptButton"),
+
+    rejectButton: document.getElementById("rejectButton"),
+
+    result: document.getElementById("result"),
+
+    resultTitle: document.getElementById("resultTitle"),
+
+    resultName: document.getElementById("resultName"),
+
+    resultWelcome: document.getElementById("resultWelcome"),
+
+    resultGame: document.getElementById("resultGame"),
+
+    resultMessage: document.getElementById("resultMessage"),
+
+    resultTime: document.getElementById("resultTime"),
+
+    passwordArea: document.getElementById("passwordArea"),
+
+    passwordInput: document.getElementById("passwordInput"),
+
+    passwordWrapper: document.getElementById("passwordWrapper"),
+
+    passwordFeedback: document.getElementById("passwordFeedback"),
+
+    attemptsRemaining: document.getElementById("attemptsRemaining"),
+
+    resetButton: document.getElementById("resetButton")
+
+};
+
+
+/*
+=============================================
+4. SPEICHER-FUNKTIONEN
+=============================================
+
+Zuerst wird localStorage verwendet.
+Falls dieser nicht verfügbar ist, wird
+sessionStorage versucht.
+
+=============================================
+*/
+
+function storageGet(key) {
+
+    try {
+        const value = localStorage.getItem(key);
+
+        if (value !== null) {
+            return value;
+        }
+    } catch (error) {
+        // Weiter mit sessionStorage
+    }
+
+    try {
+        return sessionStorage.getItem(key);
+    } catch (error) {
+        return null;
+    }
+
+}
+
+
+function storageSet(key, value) {
+
+    try {
+        localStorage.setItem(key, value);
+        return true;
+    } catch (error) {
+        // Weiter mit sessionStorage
+    }
+
+    try {
+        sessionStorage.setItem(key, value);
+        return true;
+    } catch (error) {
+        return false;
+    }
+
+}
+
+
+function storageRemove(key) {
+
+    try {
+        localStorage.removeItem(key);
+    } catch (error) {
+        // Speicher eventuell nicht verfügbar
+    }
+
+    try {
+        sessionStorage.removeItem(key);
+    } catch (error) {
+        // Speicher eventuell nicht verfügbar
+    }
+
+}
+
+
+/*
+=============================================
+5. PROTOKOLL SPEICHERN UND LADEN
+=============================================
+*/
+
+function saveLog(data) {
+
+    return storageSet(
+        SETTINGS.logKey,
+        JSON.stringify(data)
+    );
+
+}
+
+
+function getLog() {
+
+    const stored = storageGet(SETTINGS.logKey);
+
+    if (!stored) {
+        return null;
+    }
+
+    try {
+        return JSON.parse(stored);
+    } catch (error) {
+        return null;
+    }
+
+}
+
+
+function saveDecision(decision) {
+
+    return storageSet(
+        SETTINGS.storageKey,
+        decision
+    );
+
+}
+
+
+function getDecision() {
+
+    return storageGet(SETTINGS.storageKey);
+
+}
+
+
+/*
+=============================================
+6. ZEIT FORMATIEREN
+=============================================
+*/
+
+function formatDuration(milliseconds) {
+
+    const totalSeconds = Math.floor(milliseconds / 1000);
+
+    const minutes = Math.floor(totalSeconds / 60);
+
+    const seconds = totalSeconds % 60;
+
+    const hours = Math.floor(minutes / 60);
+
+    const remainingMinutes = minutes % 60;
+
+    if (hours > 0) {
+
+        return (
+            String(hours).padStart(2, "0") + ":" +
+            String(remainingMinutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0")
+        );
+
+    }
+
+    return (
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0")
+    );
+
+}
+
+
+/*
+=============================================
+7. STERNENEXPLOSION
+=============================================
+
+Zwischenpositionen werden in JavaScript
+berechnet. Das verbessert die Kompatibilität
+mit Safari und anderen mobilen Browsern.
+
+=============================================
+*/
+
+function createStarExplosion() {
+
+    const explosion = document.createElement("div");
+
+    explosion.className = "star-explosion";
+
+    const symbols = ["✦", "✧", "✴", "⋆", "★"];
+
+    for (let i = 0; i < SETTINGS.starCount; i++) {
+
+        const star = document.createElement("span");
+
+        star.className = "star-particle";
+
+        star.textContent = symbols[
+            Math.floor(Math.random() * symbols.length)
+        ];
+
+        const angle = Math.random() * Math.PI * 2;
+
+        const distance = 90 + Math.random() * 230;
+
+        const x = Math.cos(angle) * distance;
+        const y = Math.sin(angle) * distance;
+
+        star.style.setProperty("--star-x", x + "px");
+        star.style.setProperty("--star-y", y + "px");
+
+        star.style.setProperty("--star-x-mid", (x * 0.45) + "px");
+        star.style.setProperty("--star-y-mid", (y * 0.45) + "px");
+
+        star.style.setProperty(
+            "--star-size",
+            (10 + Math.random() * 17) + "px"
+        );
+
+        star.style.setProperty(
+            "--star-duration",
+            (0.7 + Math.random() * 0.7) + "s"
+        );
+
+        star.style.animationDelay =
+            (Math.random() * 0.2) + "s";
+
+        explosion.appendChild(star);
+
+    }
+
+    document.body.appendChild(explosion);
+
+    setTimeout(() => {
+        explosion.remove();
+    }, SETTINGS.explosionDuration + 1000);
+
+}
+
+
+/*
+=============================================
+8. EINLADUNG AUSBLENDEN
+=============================================
+*/
+
+function hideInvitation() {
+
+    elements.invitation.classList.add("disappearing");
+
+    elements.buttons.classList.add("disappearing");
+
+}
+
+
+/*
+=============================================
+9. VERBLEIBENDE VERSUCHE ANZEIGEN
+=============================================
+*/
+
+function updateAttemptsRemaining() {
+
+    const log = getLog();
+
+    // Anzeige erst nach dem ersten Versuch
+
+    if (!log || !Array.isArray(log.attempts) || log.attempts.length === 0) {
+
+        elements.attemptsRemaining.classList.remove("visible");
+
+        return;
+
+    }
+
+    const remaining =
+        Math.max(0, SETTINGS.maxAttempts - log.attempts.length);
+
+    elements.attemptsRemaining.textContent =
+        remaining + (remaining === 1
+            ? " Versuch übrig"
+            : " Versuche übrig");
+
+    elements.attemptsRemaining.classList.add("visible");
+
+}
+
+
+/*
+=============================================
+10. LOSUNGSWORT ANZEIGEN
+=============================================
+*/
+
+function updatePasswordLetters() {
+
+    const value = elements.passwordInput.value.toUpperCase();
+
+    const letters = elements.passwordWrapper.querySelectorAll(
+        ".password-letter"
+    );
+
+    letters.forEach((letter, index) => {
+
+        letter.textContent = value[index] || "";
+
+    });
+
+}
+
+
+/*
+=============================================
+11. VERSUCH PROTOKOLLIEREN
+=============================================
+*/
+
+function recordAttempt(enteredPassword) {
+
+    const log = getLog();
+
+    if (!log || log.status !== "in_progress") {
+        return;
+    }
+
+    if (!Array.isArray(log.attempts)) {
+        log.attempts = [];
+    }
+
+    if (log.attempts.length >= SETTINGS.maxAttempts) {
+        return;
+    }
+
+    const attempt = {
+
+        number: log.attempts.length + 1,
+
+        password: enteredPassword,
+
+        timestamp: new Date().toISOString(),
+
+        correct: enteredPassword === SETTINGS.password
+
+    };
+
+    log.attempts.push(attempt);
+
+    // RICHTIGES LOSUNGSWORT
+
+    if (attempt.correct) {
+
+        log.solvedAt = new Date().toISOString();
+
+        log.durationMs = Date.now() - log.acceptedAt;
+
+        log.status = "solved";
+
+        log.duration = formatDuration(log.durationMs);
+
+        saveLog(log);
+
+        elements.passwordFeedback.textContent =
+            "Losungswort korrekt!";
+
+        elements.passwordFeedback.className =
+            "password-feedback correct";
+
+        // Neue Seite aufrufen
+
+        const successUrl = new URL(window.location.href);
+
+        successUrl.searchParams.set("success", "1");
+
+        window.location.href = successUrl.toString();
+
+        return;
+
+    }
+
+
+    // DRITTER FEHLVERSUCH: FEHLERSEITE
+
+    if (log.attempts.length >= SETTINGS.maxAttempts) {
+
+        log.status = "failed";
+
+        log.failedAt = new Date().toISOString();
+
+        saveLog(log);
+
+        const failureUrl = new URL(window.location.href);
+
+        failureUrl.searchParams.set("failed", "1");
+
+        window.location.href = failureUrl.toString();
+
+        return;
+
+    }
+
+
+    // ERSTER ODER ZWEITER FEHLVERSUCH
+
+    saveLog(log);
+
+    updateAttemptsRemaining();
+
+    elements.passwordInput.value = "";
+
+    updatePasswordLetters();
+
+    elements.passwordFeedback.textContent =
+        "Das Losungswort ist nicht korrekt.";
+
+    elements.passwordFeedback.className =
+        "password-feedback incorrect";
+
+}
+
+
+/*
+=============================================
+12. LOSUNGSWORT PRÜFEN
+=============================================
+*/
+
+function checkPassword() {
+
+    const log = getLog();
+
+    if (!log || log.status !== "in_progress") {
+        return;
+    }
+
+    const enteredPassword = elements.passwordInput.value
+        .replace(/\s/g, "")
+        .toUpperCase();
+
+    // Erst prüfen, wenn sieben Buchstaben eingegeben wurden
+
+    if (enteredPassword.length !== SETTINGS.password.length) {
+        return;
+    }
+
+    recordAttempt(enteredPassword);
+
+}
+
+
+/*
+=============================================
+13. ERGEBNIS ANZEIGEN
+=============================================
+*/
+
+function showResult(title, message, accepted = false) {
+
+    elements.resultTitle.textContent = title;
+
+    elements.resultMessage.textContent = message;
+
+    elements.resultName.style.display = "none";
+
+    elements.resultWelcome.style.display = "none";
+
+    elements.resultGame.style.display = "none";
+
+    elements.passwordArea.classList.toggle("visible", accepted);
+
+    elements.result.classList.add("visible");
+
+}
+
+
+/*
+=============================================
+14. ZURÜCKSETZEN-BUTTON
+=============================================
+*/
+
+function showResetButton() {
+
+    elements.resetButton.classList.add("visible");
+
+}
+
+
+/*
+=============================================
+15. ENTSCHEIDUNG UND EXPLOSION
+=============================================
+*/
+
+function startDecision(decision, title, message) {
+
+    if (getDecision() !== null) {
+        return;
+    }
+
+    saveDecision(decision);
+
+    // Zeitmessung beginnt unmittelbar beim Akzeptieren
+
+    if (decision === "accepted") {
+
+        const log = {
+
+            participantNumber: participantNumber,
+
+            name: selectedName,
+
+            decision: "accepted",
+
+            acceptedAt: Date.now(),
+
+            acceptedAtFormatted: new Date().toISOString(),
+
+            attempts: [],
+
+            status: "in_progress",
+
+            solvedAt: null,
+
+            durationMs: null,
+
+            duration: null
+
+        };
+
+        saveLog(log);
+
+    }
+
+
+    hideInvitation();
+
+    const blackScreen = document.createElement("div");
+
+    blackScreen.className = "explosion-screen";
+
+    document.body.appendChild(blackScreen);
+
+    createStarExplosion();
+
+    setTimeout(() => {
+
+        blackScreen.remove();
+
+        showResult(
+            title,
+            message,
+            decision === "accepted"
+        );
+
+        if (decision === "accepted") {
+            updateAttemptsRemaining();
+        }
+
+        showResetButton();
+
+    }, SETTINGS.explosionDuration + 1000);
+
+}
+
+
+/*
+=============================================
+16. AKZEPTIEREN
+=============================================
+*/
+
+function acceptInvitation() {
+
+    startDecision(
+        "accepted",
+        "Du hast dich entschieden!",
+        ""
+    );
+
+}
+
+
+/*
+=============================================
+17. ABLEHNEN
+=============================================
+*/
+
+function rejectInvitation() {
+
+    startDecision(
+        "rejected",
+        "Du hast deine Chance verloren.",
+        "Das Spiel ist zu Ende."
+    );
+
+}
+
+
+/*
+=============================================
+18. ERFOLGSSEITE
+=============================================
+*/
+
+function showSuccessPage() {
+
+    const log = getLog();
+
+    if (!log || log.status !== "solved") {
+
+        window.location.replace(
+            window.location.pathname +
+            "?name=" + participantNumber
+        );
+
+        return;
+
+    }
+
+    hideInvitation();
+
+    elements.buttons.classList.add("disappearing");
+
+    showResult(
+        "Du hast die erste Aufgabe gelöst.",
+        "",
+        false
+    );
+
+    elements.resultTime.textContent =
+        "Benötigte Zeit: " + log.duration;
+
+    elements.resultTime.style.display = "block";
+
+    showResetButton();
+
+}
+
+
+/*
+=============================================
+19. FEHLERSEITE NACH DRITTEM FEHLVERSUCH
+=============================================
+*/
+
+function showFailurePage() {
+
+    const log = getLog();
+
+    if (!log || log.status !== "failed") {
+
+        window.location.replace(
+            window.location.pathname +
+            "?name=" + participantNumber
+        );
+
+        return;
+
+    }
+
+    hideInvitation();
+
+    elements.buttons.classList.add("disappearing");
+
+    showResult(
+        "Du hast versagt.",
+        "Du bist nicht würdig, weiter zu machen.",
+        false
+    );
+
+    showResetButton();
+
+}
+
+
+/*
+=============================================
+20. GESCHEITERTE VERSUCHE LADEN
+=============================================
+*/
+
+function showFailedState() {
+
+    hideInvitation();
+
+    showResult(
+        "Du hast versagt.",
+        "Du bist nicht würdig, weiter zu machen.",
+        false
+    );
+
+    showResetButton();
+
+}
+
+
+/*
+=============================================
+21. ENTSCHEIDUNG ZURÜCKSETZEN
+=============================================
+*/
+
+function resetInvitation() {
+
+    storageRemove(SETTINGS.storageKey);
+
+    storageRemove(SETTINGS.logKey);
+
+    location.href = window.location.pathname +
+        "?name=" + participantNumber;
+
+}
+
+
+/*
+=============================================
+22. GESPEICHERTE ENTSCHEIDUNG LADEN
+=============================================
+*/
+
+function loadSavedDecision() {
+
+    const successPage = urlParams.get("success") === "1";
+
+    const failurePage = urlParams.get("failed") === "1";
+
+    const decision = getDecision();
+
+    const log = getLog();
+
+    // ERFOLGSSEITE
+
+    if (successPage) {
+
+        showSuccessPage();
+
+        return;
+
+    }
+
+    // FEHLERSEITE
+
+    if (failurePage) {
+
+        showFailurePage();
+
+        return;
+
+    }
+
+    // KEINE GESPEICHERTE ENTSCHEIDUNG
+
+    if (decision === null) {
+        return;
+    }
+
+    // ABGELEHNT
+
+    if (decision === "rejected") {
+
+        hideInvitation();
+
+        showResult(
+            "Du hast deine Chance verloren.",
+            "Das Spiel ist zu Ende.",
+            false
+        );
+
+        showResetButton();
+
+        return;
+
+    }
+
+    // AKZEPTIERT
+
+    if (decision === "accepted") {
+
+        // Alte oder unvollständige gespeicherte Daten bereinigen.
+
+        if (
+            !log ||
+            !Array.isArray(log.attempts) ||
+            !["in_progress", "solved", "failed"].includes(log.status)
+        ) {
+
+            storageRemove(SETTINGS.storageKey);
+
+            storageRemove(SETTINGS.logKey);
+
+            return;
+
+        }
+
+        hideInvitation();
+
+        // Bereits erfolgreich gelöst
+
+        if (log.status === "solved") {
+
+            showSuccessPage();
+
+            return;
+
+        }
+
+        // Drei falsche Versuche
+
+        if (log.status === "failed") {
+
+            showFailedState();
+
+            return;
+
+        }
+
+        // Noch nicht gelöst
+
+        showResult(
+            "Du hast dich entschieden!",
+            "",
+            true
+        );
+
+        updateAttemptsRemaining();
+
+        showResetButton();
+
+    }
+
+}
+
+
+/*
+=============================================
+23. LOSUNGSWORT-EINGABE VERBINDEN
+=============================================
+*/
+
+elements.passwordInput.addEventListener("input", () => {
+
+    const log = getLog();
+
+    if (!log || log.status !== "in_progress") {
+        return;
+    }
+
+    // Leerzeichen ignorieren
+
+    elements.passwordInput.value =
+        elements.passwordInput.value
+            .replace(/\s/g, "")
+            .replace(/[^a-z]/gi, "")
+            .slice(0, 7);
+
+    updatePasswordLetters();
+
+    checkPassword();
+
+});
+
+
+elements.passwordWrapper.addEventListener("click", () => {
+
+    elements.passwordInput.focus();
+
+});
+
+
+/*
+=============================================
+24. BUTTONS VERBINDEN
+=============================================
+*/
+
+elements.acceptButton.addEventListener(
+    "click",
+    acceptInvitation
+);
+
+elements.rejectButton.addEventListener(
+    "click",
+    rejectInvitation
+);
+
+elements.resetButton.addEventListener(
+    "click",
+    resetInvitation
+);
+
+
+/*
+=============================================
+25. INITIALISIERUNG
+=============================================
+*/
+
+loadSavedDecision();
+
+</script>
+
+</body>
+</html>
